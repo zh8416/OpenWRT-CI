@@ -27,7 +27,7 @@ on:
           - zh8416/immortalwrt
           - immortalwrt/immortalwrt
       BRANCH:
-        default: 'owrt-ZHrgb'
+        default: 'owrt'
         required: true
         type: string
       PACKAGE:
