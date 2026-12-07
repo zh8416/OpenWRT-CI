@@ -156,7 +156,9 @@ jobs:
         uses: actions/cache/restore@main
         with:
           key: ${{env.WRT_CACHE_KEY}}
-          restore-keys: ${{env.WRT_CACHE_PREFIX}}-
+          restore-keys: |
+            ${{env.WRT_CACHE_PREFIX}}-
+            wrt-${{env.WRT_CACHE_SOURCE}}-owrt-ZHrgb-${{env.WRT_CACHE_TARGET}}-
           path: |
             ./wrt/.ccache
             ./wrt/staging_dir/host*
