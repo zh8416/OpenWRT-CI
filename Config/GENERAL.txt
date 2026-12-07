@@ -1,4 +1,4 @@
-# 预置软件包配置（来自 zh8416/immortalwrt owrt-ZHrgb 的 all.config）
+# 预置软件包配置（来自 zh8416/immortalwrt owrt 的 all.config）
 # 由每日工作流自动同步；只取 CONFIG_PACKAGE_*=y，TARGET/DEVICE 由各机型 Config/*.txt 提供
 
 CONFIG_PACKAGE_apk-openssl=y
