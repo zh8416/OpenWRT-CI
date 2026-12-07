@@ -37,7 +37,7 @@ jobs:
       matrix:
         CONFIG: [AIROHA-AN7581, AIROHA-AN7583]
         SOURCE: [zh8416/immortalwrt]
-        BRANCH: [owrt-ZHrgb]
+        BRANCH: [owrt]
 
     #调用公用编译核心WRT-CORE.yml
     uses: ./.github/workflows/WRT-CORE.yml
