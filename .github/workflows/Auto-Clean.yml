@@ -4,9 +4,9 @@
 name: Auto-Clean
 
 on:
-  #自动清理：每天北京时间凌晨4点（UTC 20:00）
+  #自动清理：每天北京时间凌晨4点26分（UTC 20:26，错峰避开整点高负载丢弃）
   schedule:
-    - cron: 0 20 * * *
+    - cron: 26 20 * * *
   #手动清理
   workflow_dispatch:
 
