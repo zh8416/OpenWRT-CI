@@ -64,6 +64,10 @@ UPDATE_PACKAGE "passwall2" "Openwrt-Passwall/openwrt-passwall2" "main" "pkg"
 
 UPDATE_PACKAGE "easytier" "EasyTier/luci-app-easytier" "main"
 UPDATE_PACKAGE "qmodem" "FUjr/QModem" "main"
+# 用 MinimaxFlora 版替换官方 JS 版（仓库根目录即包，无需 pkg 参数）
+# 该仓库同时注册为 adg feed；本脚本直接 clone 到 package/，需清掉 feed install 生成的同名软链避免重复包
+rm -rf ./package/feeds/adg/luci-app-adguardhome
+UPDATE_PACKAGE "luci-app-adguardhome" "MinimaxFlora/luci-app-adguardhome" "main"
 UPDATE_PACKAGE "viking" "VIKINGYFY/packages" "main" "" "axonhub diskmanager gecoosac miniupnpd sing-box luci-app-homeproxy luci-app-timewol luci-app-upnp luci-app-wolplus luci-app-wolultra"
 
 UPDATE_PACKAGE "diskman" "sbwml/luci-app-diskman" "main"

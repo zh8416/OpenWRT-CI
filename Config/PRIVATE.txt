@@ -6,6 +6,7 @@
 # 示例：
 CONFIG_PACKAGE_luci-app-openclash=y
 CONFIG_PACKAGE_luci-app-adguardhome=y
+CONFIG_PACKAGE_luci-i18n-adguardhome-zh-cn=y
 CONFIG_PACKAGE_luci-app-honk=y
 #
 # 当前为空：所有预置包已在 GENERAL.txt（来自 all.config）中定义
