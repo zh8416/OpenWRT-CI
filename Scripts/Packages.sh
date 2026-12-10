@@ -64,16 +64,6 @@ UPDATE_PACKAGE "passwall2" "Openwrt-Passwall/openwrt-passwall2" "main" "pkg"
 
 UPDATE_PACKAGE "easytier" "EasyTier/luci-app-easytier" "main"
 UPDATE_PACKAGE "qmodem" "FUjr/QModem" "main"
-# 用 jell 仓库【根目录】的 Lua/CBI 版 luci-app-adguardhome 替换官方 JS 版。
-# 注意：不能用 UPDATE_PACKAGE 的 pkg 模式——它会 find 到 other/luci-app-adguardhome（老版
-# PKG_RELEASE=16，脚本硬编码 opkg，apk 系统报 opkg: not found）。此处精确取根目录那份（RELEASE=9）。
-rm -rf ./feeds/luci/applications/luci-app-adguardhome ./feeds/packages/net/luci-app-adguardhome
-git clone --depth=1 --single-branch --branch main https://github.com/kenzok8/jell.git ./package/jell-adg
-cp -rf ./package/jell-adg/luci-app-adguardhome ./package/
-rm -rf ./package/jell-adg
-echo "--- adguardhome 版本校验（应为 PKG_RELEASE:=9，不是 16）---"
-grep -E 'PKG_VERSION|PKG_RELEASE' ./package/luci-app-adguardhome/Makefile | head -3
-grep -c 'Updating core' ./package/luci-app-adguardhome/root/usr/share/AdGuardHome/update_core.sh
 UPDATE_PACKAGE "viking" "VIKINGYFY/packages" "main" "" "axonhub diskmanager gecoosac miniupnpd sing-box luci-app-homeproxy luci-app-timewol luci-app-upnp luci-app-wolplus luci-app-wolultra"
 
 UPDATE_PACKAGE "diskman" "sbwml/luci-app-diskman" "main"
