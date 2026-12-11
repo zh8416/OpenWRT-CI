@@ -75,8 +75,45 @@ jobs:
         env:
           DEBIAN_FRONTEND: noninteractive
         run: |
+          set -euo pipefail
           sudo apt-get -yqq purge firefox
-          sudo apt-get -yqq update
+
+          # Some runners ship a broken or missing Ubuntu apt source: update may
+          # either return 100 (Microsoft mirror 403) or "succeed" with no
+          # build-essential candidate. Repair the source before installing.
+          rescue_apt_sources() {
+            echo "::warning::Ubuntu apt source broken; disabling Microsoft mirror and adding azure.archive.ubuntu.com"
+            for f in /etc/apt/sources.list.d/*.list /etc/apt/sources.list.d/*.sources; do
+              [ -f "$f" ] || continue
+              if sudo grep -q 'packages.microsoft.com' "$f"; then
+                sudo mv -f "$f" "${f}.disabled-by-ci"
+              fi
+            done
+            . /etc/os-release
+            sudo tee /etc/apt/sources.list.d/ubuntu-rescue.sources >/dev/null <<EOF
+          Types: deb
+          URIs: http://azure.archive.ubuntu.com/ubuntu/
+          Suites: ${VERSION_CODENAME:-resolute} ${VERSION_CODENAME:-resolute}-updates ${VERSION_CODENAME:-resolute}-security ${VERSION_CODENAME:-resolute}-backports
+          Components: main restricted universe multiverse
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+          EOF
+            sudo rm -rf /var/lib/apt/lists/*
+            sudo apt-get -yqq update
+          }
+
+          if ! sudo apt-get -yqq update; then
+            sudo rm -rf /var/lib/apt/lists/*
+            if ! sudo apt-get -yqq update; then
+              rescue_apt_sources
+            fi
+          fi
+          if ! apt-cache policy build-essential | awk '/Candidate: [0-9]/{found=1} END{exit !found}'; then
+            rescue_apt_sources
+          fi
+          apt-cache policy build-essential | awk '/Candidate: [0-9]/{found=1} END{exit !found}' || {
+            echo "::error::apt source broken: no build-essential candidate"
+            exit 1
+          }
           sudo apt-get -yqq full-upgrade
           sudo apt-get -yqq autoremove --purge
           sudo apt-get -yqq autoclean
