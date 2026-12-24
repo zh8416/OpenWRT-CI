@@ -94,8 +94,8 @@ UPDATE_PACKAGE "mt5700m" "LianXia233/luci-app-mt5700m" "main"
 UPDATE_PACKAGE "netmonitor" "LianXia233/luci-app-netmonitor" "main"
 UPDATE_PACKAGE "qmodem-generic" "LianXia233/luci-app-qmodem-generic" "main"
 
-# OpenWrt moved the Rust toolchain and package helpers into the core tree.
-# Keep externally sourced packages compatible with that layout.
+# Imported packages may still name the retired feed-local Rust helpers.
+# Rewrite those declarations to the current OpenWrt core helpers.
 MIGRATE_RUST_PACKAGE_HELPERS() {
 	local makefile
 	while IFS= read -r -d '' makefile; do
