@@ -114,6 +114,10 @@ jobs:
             echo "::error::apt source broken: no build-essential candidate"
             exit 1
           }
+          # GitHub runner 无 systemd/dbus，full-upgrade 升级服务包时 invoke-rc.d 重启会失败（exit 100）
+          # 写入 policy-rc.d 让 invoke-rc.d 跳过所有服务重启，不影响构建包安装
+          printf '#!/bin/sh\nexit 101\n' | sudo tee /usr/sbin/policy-rc.d >/dev/null
+          sudo chmod +x /usr/sbin/policy-rc.d
           sudo apt-get -yqq full-upgrade
           sudo apt-get -yqq autoremove --purge
           sudo apt-get -yqq autoclean
