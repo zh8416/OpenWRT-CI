@@ -6,6 +6,14 @@ set -euo pipefail
 
 RUST_FEED="$PWD/feeds/packages/lang/rust"
 RUST_MAKEFILE="$RUST_FEED/Makefile"
+
+# immortalwrt/packages removed lang/rust (commit 3a9f8b5d4, 2026-12-16);
+# OpenWrt's build system now provides its own Rust host compiler.
+# Skip the runner prebuilt injection gracefully when the feed file is gone.
+if [ ! -f "$RUST_FEED/rust-values.mk" ]; then
+	echo "Feed Rust toolchain is absent; using OpenWrt built-in Rust toolchain"
+	exit 0
+fi
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
 REPORT_DIR="${GITHUB_WORKSPACE:-$PWD}/build-reports"
 mkdir -p "$REPORT_DIR"
